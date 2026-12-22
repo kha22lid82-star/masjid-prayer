@@ -650,72 +650,6 @@ button:focus, select:focus, input:focus {
 
   <!-- Screen Off — moved outside canvas (see below) -->
 
-
-  <!-- CLOCK WARNING BANNER -->
-  <div id="clk-warn" onclick="openModal('clock')" style="display:none;position:absolute;top:0;left:0;right:0;z-index:900;background:linear-gradient(90deg,#8b0000,#c0392b,#8b0000);color:#fff;align-items:center;justify-content:center;gap:14px;padding:14px 20px;font-family:'Noto Naskh Arabic',serif;font-size:34px;font-weight:700;cursor:pointer;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.45);">
-    ⚠️ ساعة الجهاز غير مضبوطة — اضغط هنا لضبط الوقت
-  </div>
-
-  <!-- CLOCK MODAL -->
-  <div class="mbg" id="modal-clock">
-    <div class="modal" style="max-width:860px">
-      <h2>🕐 ضبط الوقت والتاريخ</h2>
-      <div id="clk-src-line" style="text-align:center;font-size:22px;color:#7a6035;margin-bottom:14px;font-family:'Noto Naskh Arabic',serif;"></div>
-      <div class="mf">
-        <label>التاريخ والوقت الصحيح (نظام 24 ساعة — مثال: 15 = 3 عصراً)</label>
-        <div style="display:flex;gap:18px;justify-content:center;direction:ltr;margin-top:8px;">
-          <div style="text-align:center"><div style="font-size:18px;color:#7a6035;margin-bottom:4px;font-family:'Noto Naskh Arabic',serif;">السنة</div>
-        <button onclick="adjVal('clk-y',1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;">+</button><br>
-        <input type="number" id="clk-y" min="2026" max="2100" readonly onclick="openNumpad('clk-y',2026,2100)" style="width:110px;text-align:center;border:1.5px solid rgba(184,134,11,.4);border-radius:8px;padding:8px;font-size:28px;font-family:monospace;font-weight:bold;margin:4px 0;"><br>
-        <button onclick="adjVal('clk-y',-1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;">−</button></div>
-          <div style="text-align:center"><div style="font-size:18px;color:#7a6035;margin-bottom:4px;font-family:'Noto Naskh Arabic',serif;">الشهر</div>
-        <button onclick="adjVal('clk-mo',1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;">+</button><br>
-        <input type="number" id="clk-mo" min="1" max="12" readonly onclick="openNumpad('clk-mo',1,12)" style="width:80px;text-align:center;border:1.5px solid rgba(184,134,11,.4);border-radius:8px;padding:8px;font-size:28px;font-family:monospace;font-weight:bold;margin:4px 0;"><br>
-        <button onclick="adjVal('clk-mo',-1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;">−</button></div>
-          <div style="text-align:center"><div style="font-size:18px;color:#7a6035;margin-bottom:4px;font-family:'Noto Naskh Arabic',serif;">اليوم</div>
-        <button onclick="adjVal('clk-d',1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;">+</button><br>
-        <input type="number" id="clk-d" min="1" max="31" readonly onclick="openNumpad('clk-d',1,31)" style="width:80px;text-align:center;border:1.5px solid rgba(184,134,11,.4);border-radius:8px;padding:8px;font-size:28px;font-family:monospace;font-weight:bold;margin:4px 0;"><br>
-        <button onclick="adjVal('clk-d',-1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;">−</button></div>
-          <div style="text-align:center"><div style="font-size:18px;color:#7a6035;margin-bottom:4px;font-family:'Noto Naskh Arabic',serif;">الساعة</div>
-        <button onclick="adjVal('clk-h',1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;">+</button><br>
-        <input type="number" id="clk-h" min="0" max="23" readonly onclick="openNumpad('clk-h',0,23)" style="width:80px;text-align:center;border:1.5px solid rgba(184,134,11,.4);border-radius:8px;padding:8px;font-size:28px;font-family:monospace;font-weight:bold;margin:4px 0;"><br>
-        <button onclick="adjVal('clk-h',-1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;">−</button></div>
-          <div style="text-align:center"><div style="font-size:18px;color:#7a6035;margin-bottom:4px;font-family:'Noto Naskh Arabic',serif;">الدقيقة</div>
-        <button onclick="adjVal('clk-mi',1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;">+</button><br>
-        <input type="number" id="clk-mi" min="0" max="59" readonly onclick="openNumpad('clk-mi',0,59)" style="width:80px;text-align:center;border:1.5px solid rgba(184,134,11,.4);border-radius:8px;padding:8px;font-size:28px;font-family:monospace;font-weight:bold;margin:4px 0;"><br>
-        <button onclick="adjVal('clk-mi',-1)" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;">−</button></div>
-        </div>
-      </div>
-      <div id="clk-msg" style="text-align:center;font-size:22px;min-height:30px;color:#7a6035;font-family:'Noto Naskh Arabic',serif;"></div>
-      <div class="mact" style="flex-wrap:wrap;justify-content:center;">
-        <button class="mbs" onclick="closeModal('clock')">إغلاق</button>
-        <button class="mbp" style="background:linear-gradient(135deg,#166630,#1a7a3c)" onclick="clkConfirmDevice()">✓ الوقت الحالي صحيح</button>
-        <button class="mbp" style="background:linear-gradient(135deg,#0f3d7a,#1a4a8a)" onclick="clkSyncInternet(true)">🌐 مزامنة من الإنترنت</button>
-        <button class="mbp" onclick="clkApplyManual()">✓ ضبط هذا الوقت</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- FIRST-RUN WIZARD -->
-  <div class="mbg" id="modal-wizard">
-    <div class="modal" style="max-width:900px">
-      <h2>🕌 إعداد المسجد</h2>
-      <div class="mf"><label>اسم المسجد</label><input class="minput" id="wz-name" type="text" placeholder="مثال: مسجد النور بولاية ..." style="font-size:28px;"></div>
-      <div class="mf"><label>الولاية</label><select class="minput" id="wz-city" style="font-size:26px;"></select></div>
-      <div class="mf"><label>دقائق الإقامة بعد الأذان</label><div class="sgr" id="wz-iqgrid"></div></div>
-      <div class="mf">
-        <label>الوقت والتاريخ على الجهاز</label>
-        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;">
-          <div id="wz-time" style="font-family:monospace;font-size:34px;font-weight:bold;color:#120e04;background:#fff;border:1.5px solid rgba(184,134,11,.4);border-radius:10px;padding:8px 18px;direction:ltr;">--</div>
-          <button class="mbp" style="background:linear-gradient(135deg,#0f3d7a,#1a4a8a)" onclick="openModal('clock')">🕐 ضبط الوقت</button>
-        </div>
-        <div style="text-align:center;font-size:18px;color:#7a6035;margin-top:6px;">المصدر: <span id="wz-clk-src"></span></div>
-      </div>
-      <div id="wz-err" style="color:#a00;font-size:24px;min-height:32px;text-align:center;font-family:'Noto Naskh Arabic',serif;"></div>
-      <div class="mact" style="justify-content:center;"><button class="mbp" style="font-size:28px;padding:16px 44px;" onclick="wizardFinish()">✓ حفظ وبدء التشغيل</button></div>
-    </div>
-  </div>
-
   <!-- GLOBAL NUMPAD OVERLAY -->
   <div id="numpad-popup" style="display:none;position:absolute;inset:0;z-index:99998;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;">
     <div style="background:#fdf6e3;border:2px solid rgba(184,134,11,.5);border-radius:20px;padding:24px;width:420px;box-shadow:0 20px 60px rgba(0,0,0,0.4);">
@@ -1090,7 +1024,7 @@ button:focus, select:focus, input:focus {
 
   <!-- FOOTER -->
   <div class="ftr sec">
-    <div class="ftr-v">v3.2</div>
+    <div class="ftr-v">v3.3</div>
     <div class="ftr-dh" id="ftrdh">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
       <div class="ftr-loc" id="ftrloc">العامرات — عُمان</div>
@@ -1504,13 +1438,7 @@ button:focus, select:focus, input:focus {
   <button class="rmenu-btn" id="rm-5" onclick="rotateCanvas()">
     <span style="font-size:24px;">🔄</span> تدوير الشاشة &nbsp;<span id="rotate-hint" style="font-size:16px;opacity:.6;">(طولي ↑)</span>
   </button>
-  <button class="rmenu-btn" id="rm-6" onclick="openModal('clock');closeRemoteMenu()">
-    <span style="font-size:24px;">🕐</span> ضبط الوقت والتاريخ
-  </button>
-  <button class="rmenu-btn" id="rm-7" onclick="openWizard();closeRemoteMenu()">
-    <span style="font-size:24px;">🧭</span> معالج الإعداد (اسم المسجد والولاية)
-  </button>
-  <button class="rmenu-btn" id="rm-8" onclick="closeRemoteMenu()" style="margin-top:6px;background:rgba(139,0,0,.2);border-color:rgba(200,50,50,.4);color:#e08080;">
+  <button class="rmenu-btn" id="rm-6" onclick="closeRemoteMenu()" style="margin-top:6px;background:rgba(139,0,0,.2);border-color:rgba(200,50,50,.4);color:#e08080;">
     <span style="font-size:24px;">✕</span> إغلاق القائمة
   </button>
 
@@ -1830,169 +1758,6 @@ function startVerseRotation(){
   verseTimer = setInterval(rotateVerse, 12000);
 }
 
-
-// ══════════════════════════════════════════════════════
-// حارس الساعة — يكشف ساعة الجهاز الخاطئة (بعد انقطاع الكهرباء) ويسمح بالضبط اليدوي أو المزامنة من الإنترنت
-// _clkOff = فرق (مللي ثانية) يُضاف لساعة الجهاز؛ صفر = الساعة كما هي
-// ══════════════════════════════════════════════════════
-var _firstRun = (function(){ try{ return !localStorage.getItem('masjidApp9'); }catch(e){ return false; } })();
-var _wzWas = false;
-var _clkOff = 0;
-var _clkSrc = 'device';              // device | verified | internet | manual
-var _clkNative = Date.now.bind(Date);
-Date.now = function(){ return _clkNative() + _clkOff; };
-var CLK_KEY = 'masjidLastTs';
-var CLK_FLOOR = Date.UTC(2026,11,1);    // أي وقت أقدم من تاريخ إصدار التطبيق = ساعة خاطئة
-function clkLastGood(){ try{ return parseInt(localStorage.getItem(CLK_KEY))||0; }catch(e){ return 0; } }
-function clkSetLastGood(t){ try{ localStorage.setItem(CLK_KEY,String(t)); }catch(e){} }
-function clkIsSuspect(){
-  if(_clkSrc!=='device') return false;
-  const n=_clkNative();
-  if(n < CLK_FLOOR) return true;
-  const last=clkLastGood();
-  if(last && n < last - 5*60000) return true;
-  return false;
-}
-var _clkW=_clkNative(), _clkP=performance.now(), _clkBeat=0;
-function clkRefreshBanner(){
-  const b=document.getElementById('clk-warn'); if(!b) return;
-  b.style.display = clkIsSuspect() ? 'flex' : 'none';
-}
-function clkApplyChange(){
-  try{
-    S.soFired={};
-    const n=new Date(Date.now());
-    window._hijriStr=toHijri(n);
-    window._gregStr=`${n.getDate()} ${AR_MONTHS[n.getMonth()]} ${n.getFullYear()} م`;
-    S.apiTimes=null; refreshTimes(); buildGrid();
-  }catch(e){}
-  clkSetLastGood(Date.now());
-  clkRefreshBanner();
-}
-async function clkSyncInternet(manual){
-  const msg=document.getElementById('clk-msg');
-  const say=(t,c)=>{ if(manual && msg){ msg.textContent=t; msg.style.color=c||'#7a6035'; } };
-  say('⏳ جاري الاتصال بالإنترنت...');
-  try{
-    const t0=_clkNative();
-    const ctrl=new AbortController(); setTimeout(()=>ctrl.abort(),8000);
-    const r=await fetch('./?clk='+t0,{method:'HEAD',cache:'no-store',signal:ctrl.signal});
-    const t1=_clkNative();
-    const d=r.headers.get('Date'); if(!d) throw new Error('nodate');
-    const srv=new Date(d).getTime(); if(isNaN(srv) || srv<CLK_FLOOR) throw new Error('baddate');
-    const trueNow = srv + (t1-t0)/2 + 500;     // منتصف الطلب + نصف ثانية (الترويسة مقرّبة للثانية)
-    const diff = trueNow - _clkNative();
-    if(Math.abs(diff) < 60000){                // ساعة الجهاز قريبة من الصحيح — نبقيها
-      const changed = (_clkSrc==='manual' || _clkSrc==='internet') && _clkOff!==0;
-      _clkOff=0; _clkSrc='verified';
-      if(changed) clkApplyChange(); else { clkSetLastGood(Date.now()); clkRefreshBanner(); }
-      say('✅ ساعة الجهاز صحيحة (تم التحقق من الإنترنت)','#166630');
-    } else {
-      _clkOff=diff; _clkSrc='internet';
-      clkApplyChange();
-      say('✅ تم ضبط الوقت من الإنترنت','#166630');
-    }
-    clkUpdateSrcLine();
-    return true;
-  }catch(e){
-    say('⚠️ تعذّر الاتصال بالإنترنت — اضبط الوقت يدوياً','#a00');
-    return false;
-  }
-}
-function clkApplyManual(){
-  const g=id=>parseInt(document.getElementById(id).value);
-  const y=g('clk-y'),mo=g('clk-mo'),d=g('clk-d'),h=g('clk-h'),mi=g('clk-mi');
-  const msg=document.getElementById('clk-msg');
-  const t=new Date(y,mo-1,d,h,mi,0);
-  if([y,mo,d,h,mi].some(isNaN) || t.getMonth()!==mo-1 || t.getDate()!==d){
-    msg.textContent='⚠️ التاريخ أو الوقت غير صحيح'; msg.style.color='#a00'; return;
-  }
-  _clkOff = t.getTime() - _clkNative();
-  _clkSrc='manual';
-  clkApplyChange(); clkUpdateSrcLine();
-  closeModal('clock');
-}
-function clkConfirmDevice(){
-  _clkOff=0; _clkSrc='verified'; clkSetLastGood(Date.now()); clkRefreshBanner(); clkUpdateSrcLine();
-  closeModal('clock');
-}
-function clkFill(){
-  const n=new Date(Date.now());
-  const set=(id,v)=>{ const e=document.getElementById(id); if(e) e.value=v; };
-  set('clk-y',Math.max(2026,n.getFullYear())); set('clk-mo',n.getMonth()+1); set('clk-d',n.getDate());
-  set('clk-h',n.getHours()); set('clk-mi',n.getMinutes());
-  const m=document.getElementById('clk-msg'); if(m) m.textContent='';
-  clkUpdateSrcLine();
-}
-function clkUpdateSrcLine(){
-  const el=document.getElementById('clk-src-line'); if(!el) return;
-  const names={device:'ساعة الجهاز (غير متحقَّق منها)',verified:'ساعة الجهاز — تم التحقق عبر الإنترنت ✅',internet:'مضبوطة من الإنترنت ✅',manual:'مضبوطة يدوياً'};
-  el.textContent='المصدر الحالي: '+names[_clkSrc]+(clkIsSuspect()?'  —  ⚠️ تبدو خاطئة':'');
-  const w=document.getElementById('wz-clk-src'); if(w) w.textContent=names[_clkSrc];
-}
-function clkWatch(){
-  const nw=_clkNative(), np=performance.now();
-  const drift=(nw-_clkW)-(np-_clkP); _clkW=nw; _clkP=np;
-  if(Math.abs(drift)>5000) setTimeout(()=>clkSyncInternet(false),1500);   // قفزة في ساعة الجهاز (مثلاً وصلت مزامنة الشبكة)
-  if(!clkIsSuspect() && (++_clkBeat % 4)===0) clkSetLastGood(Date.now()); // نبضة كل ~20 ثانية
-  clkRefreshBanner();
-  const wt=document.getElementById('wz-time');
-  if(wt && document.getElementById('modal-wizard').classList.contains('on')){
-    const n=new Date(Date.now()); const p=x=>String(x).padStart(2,'0');
-    wt.textContent=`${n.getFullYear()}/${p(n.getMonth()+1)}/${p(n.getDate())}  ${p(n.getHours())}:${p(n.getMinutes())}`;
-  }
-}
-function clkInit(){
-  clkRefreshBanner();
-  setInterval(clkWatch,5000);
-  setTimeout(()=>clkSyncInternet(false),4000);
-  setInterval(()=>clkSyncInternet(false),20*60*1000);
-  if(_firstRun) setTimeout(openWizard,800);
-}
-
-// ══ معالج الإعداد (أول تشغيل) ══
-function wzNumInput(id,val,min,max){
-  const b='width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(184,134,11,.4);background:rgba(184,134,11,.1);font-size:20px;cursor:pointer;color:#7a6035;';
-  return `<div style="display:flex;align-items:center;gap:4px;justify-content:center;">
-    <button onclick="adjVal('${id}',-1)" style="${b}">−</button>
-    <input type="number" id="${id}" value="${val}" min="${min}" max="${max}" readonly onclick="openNumpad('${id}',${min},${max})" style="width:62px;text-align:center;border:1px solid rgba(184,134,11,.3);border-radius:6px;padding:6px;font-size:22px;font-family:monospace;font-weight:bold;">
-    <button onclick="adjVal('${id}',1)" style="${b}">+</button></div>`;
-}
-function openWizard(){
-  document.getElementById('wz-name').value = _firstRun ? '' : S.mosqueName;
-  const sel=document.getElementById('wz-city');
-  sel.innerHTML='<option value="">— اختر الولاية —</option>'+document.getElementById('in-city').innerHTML.replace(/<option value="custom">[^<]*<\/option>/,'');
-  sel.value = _firstRun ? '' : S.city;
-  const g=document.getElementById('wz-iqgrid'); g.innerHTML='';
-  PRAYERS.forEach((p,i)=>{
-    if(!HAS_IQ[i]) return;
-    g.innerHTML+=`<div class="sgc"><label>${p}</label>${wzNumInput('wz-iq-'+i,S.iqMin[i],0,60)}</div>`;
-  });
-  document.getElementById('wz-err').textContent='';
-  clkUpdateSrcLine(); clkWatch();
-  openModal('wizard');
-}
-function wizardFinish(){
-  const err=document.getElementById('wz-err');
-  const nm=document.getElementById('wz-name').value.trim();
-  const cv=document.getElementById('wz-city').value;
-  if(!nm){ err.textContent='⚠️ اكتب اسم المسجد'; return; }
-  if(!cv || !CITIES[cv]){ err.textContent='⚠️ اختر الولاية'; return; }
-  if(clkIsSuspect()){ err.textContent='⚠️ ساعة الجهاز تبدو خاطئة — اضبط الوقت أولاً'; return; }
-  const c=CITIES[cv];
-  S.mosqueName=nm; S.city=cv; S.lat=c.lat; S.lng=c.lng; S.cityName=c.name;
-  S.method = (c.country==='OM') ? 5 : 4;
-  PRAYERS.forEach((p,i)=>{ if(!HAS_IQ[i]) return; const e=document.getElementById('wz-iq-'+i); if(e) S.iqMin[i]=parseInt(e.value)||0; });
-  document.getElementById('mname').textContent=S.mosqueName;
-  document.getElementById('ftrloc').textContent=S.cityName;
-  if(typeof fitMosqueName==='function') fitMosqueName();
-  S.apiTimes=null; S.lastApiDate=''; _apiStatus='';
-  _firstRun=false;
-  refreshTimes(); buildGrid(); saveS(); clkSetLastGood(Date.now());
-  closeModal('wizard');
-  if(typeof fetchApiTimes==='function') fetchApiTimes();
-}
-
 // ── STATE ──
 let S={mosqueName:'مسجد الحمد بولاية العامرات',city:'amarat',lat:23.600,lng:58.400,cityName:'العامرات',method:5,iqMin:[15,15,10,10,5,10],scrMin:[10,10,10,10,10,10],azkarDur:10,iqCdMin:2,azkarDisplayMode:'single',azkarInterval:8,azkarSrc:'default',customAzkar:[],ann:'للاستفسار والملاحظات التواصل مع وكلاء المسجد على الأرقام: 95958817 — 99282919',annList:[],pTimes:[],iqTimes:[],apiTimes:null,lastApiDate:'',azkarIdx:0,footerIdx:0,soTimer:null,soUntil:null,soFired:{},azkarModeTimer:null,azkarModeUntil:null,azkarModeIdx:0,azkarModeInterval:null,annMarqueeIdx:0};
 function loadS(){try{const d=localStorage.getItem('masjidApp9');if(d)Object.assign(S,JSON.parse(d));}catch(e){}}
@@ -2177,7 +1942,7 @@ const HIJRI_MONTHS = ['محرم','صفر','ربيع الأول','ربيع الث
 
 function openHijriEdit(){
   // Parse current hijri string to pre-fill fields
-  const cur = window._hijriStr || toHijri(new Date(Date.now()));
+  const cur = window._hijriStr || toHijri(new Date());
   const parts = cur.split(' ');
   const day  = parseInt(parts[0]) || 1;
   const mon  = HIJRI_MONTHS.indexOf(parts[1]) + 1 || 1;
@@ -2195,11 +1960,10 @@ function saveHijriManual(){
 
   // Calculate what offset gives us this hijri date today
   // Try offsets from 0 to 30 to find the right one
-  let foundOffset = window._hijriOffset || 8;
+  let foundOffset = window._hijriOffset || 0;
   for(let off = -5; off <= 30; off++){
-    const test = toHijriRaw(new Date(Date.now()), off);
-    const tp = test.split(' ');
-    if(parseInt(tp[0])===d && HIJRI_MONTHS.indexOf(tp[1])===m-1 && parseInt(tp[2])===y){
+    const test = toHijriRaw(new Date(), off);
+    if(test === `${d} ${HIJRI_MONTHS[m-1]} ${y} هـ`){
       foundOffset = off;
       break;
     }
@@ -2216,7 +1980,35 @@ function saveHijriManual(){
   closeModal('hijri');
 }
 
+// ── التاريخ الهجري ──
+// القاعدة: التقويم الهجري المدني من المتصفح (Intl) + نقاط معايرة من موقع وزارة الأوقاف (الرؤية تختلف عن الحساب بيوم أحياناً)
+// كل نقطة = [أول يوم تسري منه, تصحيح بالأيام]. أضف نقطة جديدة كلما رأيت اختلافاً عن موقع الوزارة.
+const HIJRI_ANCHORS = [
+  [Date.UTC(2026,6,29), 1],   // 29 يوليو 2026 = 14 صفر 1448
+  [Date.UTC(2026,11,22), 0]   // 22 ديسمبر 2026 = 12 رجب 1448
+];
+function hijriAnchorShift(date){
+  const t = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  let a = 0;
+  for(const an of HIJRI_ANCHORS){ if(t >= an[0]) a = an[1]; }
+  return a;
+}
+var _hijriFmt = null;
 function toHijriRaw(date, offset){
+  try{
+    if(!_hijriFmt) _hijriFmt = new Intl.DateTimeFormat('en-u-ca-islamic-civil-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+    const shift = hijriAnchorShift(date) + (offset||0);
+    const base = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12) + shift*86400000;
+    const parts = _hijriFmt.formatToParts(new Date(base));
+    const g = t => parseInt((parts.find(x=>x.type===t)||{}).value);
+    const d=g('day'), m=g('month'), y=g('year');
+    if(!d || !m || !y) throw new Error('hijri');
+    return `${d} ${HIJRI_MONTHS[m-1]} ${y} هـ`;
+  }catch(e){
+    return toHijriLegacy(date, (offset||0) + 8);
+  }
+}
+function toHijriLegacy(date, offset){
   const adjDate = new Date(date.getTime() + offset*86400000);
   const y=adjDate.getFullYear(), mo=adjDate.getMonth()+1, d=adjDate.getDate();
   let jd=Math.floor((1461*(y+4716+Math.floor((mo-14)/12)))/4)+Math.floor((367*(mo-2-12*Math.floor((mo-14)/12)))/12)-Math.floor(3*(Math.floor((y+4900+Math.floor((mo-14)/12))/100))/4)+d-1401;
@@ -2229,10 +2021,10 @@ function toHijriRaw(date, offset){
 }
 
 function resetHijriAuto(){
-  window._hijriOffset = 8; // الافتراضي العُماني
+  window._hijriOffset = 0; // العودة لنقاط المعايرة (موقع الوزارة)
   _hijriFromApi = null;
-  try{ localStorage.setItem('hijriOffset', 8); } catch(e){}
-  window._hijriStr = toHijri(new Date(Date.now()));
+  try{ localStorage.setItem('hijriOffset', 0); } catch(e){}
+  window._hijriStr = toHijri(new Date());
   const valEl = document.getElementById('date-val');
   if(valEl) valEl.textContent = window._hijriStr;
   updateHijriFromApi();
@@ -2262,31 +2054,27 @@ async function fetchHijriDate(date){
 }
 
 function toHijri(date){
-  // حساب محلي مع تصحيح للتقويم العُماني
-  // التصحيح الافتراضي +8 أيام لمطابقة التقويم الرسمي (29 يوليو 2026 = 15 صفر 1448)
-  const manualOffset = window._hijriOffset !== undefined ? window._hijriOffset : 8;
-  const adjDate = new Date(date.getTime() + manualOffset*86400000);
-  const y=adjDate.getFullYear(), mo=adjDate.getMonth()+1, d=adjDate.getDate();
-  let jd=Math.floor((1461*(y+4716+Math.floor((mo-14)/12)))/4)+Math.floor((367*(mo-2-12*Math.floor((mo-14)/12)))/12)-Math.floor(3*(Math.floor((y+4900+Math.floor((mo-14)/12))/100))/4)+d-1401;
-  let l=jd-1948440+10632,n=Math.floor((l-1)/10631);l=l-10631*n+354;
-  let j=Math.floor((10985-l)/5316)*Math.floor(50*l/17719)+Math.floor(l/5670)*Math.floor(43*l/15238);
-  l=l-Math.floor((30-j)/15)*Math.floor(17719*j/50)-Math.floor(j/16)*Math.floor(15238*j/43)+29;
-  let hm=Math.floor(24*(l-1)/709),hd=l-Math.floor(709*hm/24),hy=30*n+j-30;
-  const M=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
-  return`${hd} ${M[hm-1]} ${hy} هـ`;
+  return toHijriRaw(date, window._hijriOffset !== undefined ? window._hijriOffset : 0);
 }
 
 // تحميل الأوفست المحفوظ
 try{
-  const saved = localStorage.getItem('hijriOffset');
-  if(saved !== null) window._hijriOffset = parseInt(saved);
-  else window._hijriOffset = 8; // الافتراضي: +9 أيام
-} catch(e){ window._hijriOffset = 8; }
+  // الدلالة الجديدة: _hijriOffset = تعديل يدوي بالأيام فوق نقاط المعايرة (الافتراضي 0)
+  if(!localStorage.getItem('hijriOffsetV2')){
+    window._hijriOffset = 0;
+    localStorage.setItem('hijriOffset', 0);
+    localStorage.setItem('hijriOffsetV2', '1');
+  } else {
+    const saved = localStorage.getItem('hijriOffset');
+    window._hijriOffset = saved !== null ? parseInt(saved) : 0;
+  }
+} catch(e){ window._hijriOffset = 0; }
 
 // تحديث التاريخ الهجري من API ثم تحديث الشاشة
 async function updateHijriFromApi(){
-  const now = new Date(Date.now());
-  const hijri = await fetchHijriDate(now);
+  // لا نستبدل الحساب المحلي (المضبوط على تقويم الأوقاف العُماني) بنتيجة خدمة خارجية (تقويم أم القرى)
+  const now = new Date();
+  const hijri = toHijri(now);
   if(hijri){
     window._hijriStr = hijri;
     // إذا كان الوضع الحالي هجرياً، حدّثه فوراً
@@ -2450,6 +2238,24 @@ function getAwqafTimes(date){
   if(!s) return null;
   return s.map(a => a[idx]/60);
 }
+// فارق ولاية المستخدم عن مسقط (بالدقائق لكل صلاة) — يُستعمل لتصحيح جدول مسقط في 2026
+// متوسط الفارق في نافذة ±7 أيام حول نفس اليوم من جدول 2027 (يُخفّف ضجيج التقريب)
+function awqafWilayatOffsetMin(date){
+  const c = CITIES[S.city];
+  const sheet = c && c.awq;
+  if(!sheet) return null;
+  const s = awqafSeries(sheet), m = awqafSeries('مسقط');
+  if(!s || !m) return null;
+  const base = Math.round((Date.UTC(2027,date.getMonth(),date.getDate()) - Date.UTC(2027,0,1)) / 86400000);
+  const acc = [0,0,0,0,0,0]; let n = 0;
+  for(let k=-7;k<=7;k++){
+    const i = base + k;
+    if(i < 0 || i >= AWQAF_DAYS) continue;
+    n++;
+    for(let p=0;p<6;p++) acc[p] += s[p][i] - m[p][i];
+  }
+  return n ? acc.map(x => x/n) : null;
+}
 
 // جلب مواقيت مسقط من الجدول الرسمي
 function getMuscatAwqafTimes(date){
@@ -2474,7 +2280,7 @@ let _apiCache = {}; // { 'YYYY-M-D': [f,sr,d,a,mg,i] }
 // ── جلب تلقائي من الإنترنت لسنوات ما بعد 2026 ──
 async function fetchApiTimes(){
   if(_apiFetching) return;
-  const today = new Date(Date.now());
+  const today = new Date();
   const year  = today.getFullYear();
   // جدول 2026 مخزّن — لا حاجة للإنترنت
   // جلب من API دائماً للتحقق — الجدول المدمج هو الأساس
@@ -2548,7 +2354,7 @@ function numpadPress(key){
     if(pad) pad.style.display='none';
     _numpadVal='';
   } else {
-    if(_numpadVal.length<4) _numpadVal+=key;
+    if(_numpadVal.length<3) _numpadVal+=key;
     if(disp) disp.textContent=_numpadVal.padStart(2,'0');
   }
 }
@@ -2562,7 +2368,7 @@ let _previewOrigScrMin = null;
 let _previewOrigAzkarDur = null;
 
 function openPreviewModal(){
-  const now = new Date(Date.now());
+  const now = new Date();
   // Default: azan 3 minutes from now, iqama 5 minutes from now
   const azanTime = new Date(now.getTime() + 3*60000);
   const iqaTime  = new Date(now.getTime() + 5*60000);
@@ -2624,7 +2430,7 @@ function startPreview(){
   }
 
   // Auto-stop
-  const nowMin = new Date(Date.now()).getHours()*60 + new Date(Date.now()).getMinutes() + new Date(Date.now()).getSeconds()/60;
+  const nowMin = new Date().getHours()*60 + new Date().getMinutes() + new Date().getSeconds()/60;
   const iqaMin = iqH*60 + iqM2;
   const remaining = Math.max(5000, (iqaMin - nowMin)*60*1000 + (soSec + azSec + 60)*1000);
   _previewInterval = setTimeout(stopPreview, remaining);
@@ -2689,7 +2495,7 @@ function updateApiIndicator(){
   const el = document.getElementById('api-indicator');
   if(!el) return;
   const isOman = CITIES[S.city]?.country === 'OM' || S.city === 'custom';
-  const year = new Date(Date.now()).getFullYear();
+  const year = new Date().getFullYear();
   if(_apiStatus==='awqafest' && isOman){
     el.textContent = '🟡 مستنتج من دورة 2027–2031';
     el.style.color = '#7a5e00';
@@ -2703,7 +2509,7 @@ function updateApiIndicator(){
     el.textContent = '⏳ جاري جلب المواقيت...';
     el.style.color = '#7a6035';
   } else if(_apiStatus==='calc'){
-    const yr = new Date(Date.now()).getFullYear();
+    const yr = new Date().getFullYear();
     el.textContent = yr > 2031 ? '🔴 يحتاج تحديث جدول الأوقاف' : '🟡 مواقيت محسوبة فلكياً';
     el.style.color = yr > 2031 ? '#8b0000' : '#7a5e00';
   } else {
@@ -2714,7 +2520,7 @@ function updateApiIndicator(){
 
 // ── BUILD GRID ──
 function refreshTimes(){
-  const today  = new Date(Date.now());
+  const today  = new Date();
   const year   = today.getFullYear();
   const isOman = CITIES[S.city]?.country === 'OM' || S.city === 'custom';
 
@@ -2729,7 +2535,14 @@ function refreshTimes(){
   } else if(useAwqafTable){
     const muscatTimes = getMuscatAwqafTimes(today);
     if(muscatTimes){
-      S.pTimes = adjustForLocation(muscatTimes, S.lng);
+      const offMin = awqafWilayatOffsetMin(today);
+      if(offMin){
+        // جدول مسقط الرسمي + فارق ولاية المستخدم (من جداول الوزارة) — بالدقيقة
+        S.pTimes = muscatTimes.map((t,i) => Math.round(t*60 + offMin[i]) / 60);
+      } else {
+        // مدينة مخصصة بلا جدول: تصحيح الطول الجغرافي (الشرق أبكر، الغرب أتأخر)
+        S.pTimes = muscatTimes.map(t => fxH(t - (S.lng - 58.383)/15));
+      }
       _apiStatus = 'awqaf';
       if(!_apiCache[`${year}-${today.getMonth()+1}-${today.getDate()}`]) fetchApiTimes();
     } else {
@@ -3313,7 +3126,6 @@ function saveAnn(){
   cancelAnn();
 }
 function openModal(t){
-  if(t==='clock'){ clkFill(); const w=document.getElementById('modal-wizard'); _wzWas=w.classList.contains('on'); if(_wzWas){ w.classList.remove('on'); w.style.display='none'; } }
   if(t==='mosque') document.getElementById('in-mosque').value=S.mosqueName;
   if(t==='settings'){
     const ig=document.getElementById('iqgrid'),sg=document.getElementById('scgrid');    ig.innerHTML=''; sg.innerHTML='';
@@ -3353,9 +3165,8 @@ function closeModal(t){
   if(!el) return;
   el.classList.remove('on');
   el.style.display = 'none';
-  if(t==='clock' && _wzWas){ _wzWas=false; const w=document.getElementById('modal-wizard'); w.classList.add('on'); w.style.display='flex'; }
 }
-document.querySelectorAll('.mbg').forEach(el=>el.addEventListener('click',e=>{if(e.target===el && el.id!=='modal-wizard')el.classList.remove('on');}));
+document.querySelectorAll('.mbg').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('on');}));
 function adjVal(id, delta){
   const el=document.getElementById(id); if(!el) return;
   const min=parseInt(el.min)||0, max=parseInt(el.max)||60;
@@ -3412,10 +3223,9 @@ fetchApiTimes();
 updateApiIndicator();
 // Init background theme
 initBgThemes();
-clkInit();
 // Re-fetch daily at midnight + 30s
 setInterval(()=>{
-  const n=new Date(Date.now());
+  const n=new Date();
   if(n.getHours()===0 && n.getMinutes()===0 && n.getSeconds()<35){
     S.apiTimes=null; S.lastApiDate='';
     fetchApiTimes();
@@ -3446,8 +3256,8 @@ function rotateDatePill(){
   }, 420);
 }
 // Init pill
-window._hijriStr = toHijri(new Date(Date.now()));
-window._gregStr  = `${new Date(Date.now()).getDate()} ${AR_MONTHS[new Date(Date.now()).getMonth()]} ${new Date(Date.now()).getFullYear()} م`;
+window._hijriStr = toHijri(new Date());
+window._gregStr  = `${new Date().getDate()} ${AR_MONTHS[new Date().getMonth()]} ${new Date().getFullYear()} م`;
 document.getElementById('date-val').textContent  = window._hijriStr;
 document.getElementById('date-icon').textContent = '🌙';
 setInterval(rotateDatePill, 5000);
@@ -3455,7 +3265,7 @@ setInterval(rotateDatePill, 5000);
 updateHijriFromApi();
 // Refresh Hijri daily at midnight
 setInterval(()=>{
-  const n=new Date(Date.now());
+  const n=new Date();
   if(n.getHours()===0&&n.getMinutes()===0){
     _hijriFromApi=null;
     updateHijriFromApi();
@@ -3466,7 +3276,7 @@ setInterval(()=>{
 // REMOTE CONTROL SYSTEM (Android TV / Smart TV)
 // ══════════════════════════════════════════
 var rmFocusIdx = 0;  // var so it's hoisted before HTML onclick calls
-var RM_COUNT = 9;
+var RM_COUNT = 7;
 
 function openRemoteMenu(){
   document.getElementById('remote-menu').classList.add('on');
@@ -3545,8 +3355,7 @@ document.addEventListener('keydown', function(e){
   if(isAnyModalOpen()){
     if(key===27||key===4||key===8){
       const open=document.querySelector('.mbg.on');
-      if(open && open.id==='modal-clock') closeModal('clock');
-      else if(open && open.id!=='modal-wizard') open.classList.remove('on');
+      if(open) open.classList.remove('on');
     }
     else if(key===40||key===39) modalFocusMove(1);
     else if(key===38||key===37) modalFocusMove(-1);
