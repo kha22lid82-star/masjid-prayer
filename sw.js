@@ -1,39 +1,32 @@
-const CACHE = 'masjid-prayer-v7';
-const FILES = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png',
-];
+const CACHE = 'masjid-multi-v1';
+const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(FILES).catch(()=>{}))
-  );
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).catch(()=>{})));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    )
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
   );
   self.clients.claim();
 });
 
 self.addEventListener('fetch', e => {
-  // Network first — always try to get fresh content
+  const req = e.request;
+  // طلبات مزامنة الوقت (HEAD ?clk=) وأي طلب غير GET تذهب للشبكة مباشرة دون كاش
+  if(req.method !== 'GET' || req.url.indexOf('clk=') !== -1) return;
   e.respondWith(
-    fetch(e.request)
-      .then(res => {
-        if(res && res.status === 200){
-          const clone = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, clone));
-        }
+    caches.open(CACHE).then(async cache => {
+      const cached = await cache.match(req);
+      const networkFetch = fetch(req).then(res => {
+        if(res && res.status === 200) cache.put(req, res.clone());
         return res;
-      })
-      .catch(() => caches.match(e.request))
+      }).catch(() => null);
+      if(cached){ networkFetch; return cached; }
+      const fresh = await networkFetch;
+      return fresh || new Response('Offline', {status: 503});
+    })
   );
 });
